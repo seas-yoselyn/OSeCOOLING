@@ -31,9 +31,8 @@ The model is demonstrated for **Costa Rica** across four policy scenarios, but i
 
 ## Model Structure
 
-OSeCOOLING is built on the [OSeMOSYS](http://www.osemosys.org/) linear programming framework. The objective function minimizes total discounted system cost:
+OSeCOOLING is built on the [OSeMOSYS](http://www.osemosys.org/) linear programming framework. The objective function minimizes total discounted system cost subject to demand satisfaction for each sector and timeslice, capacity constraints, and a binding annual CO₂e limit encompassing direct (refrigerant) and indirect (energy) emissions.
 
-```
 ### Demand Sectors
 
 | Sector | Equipment types | Typical capacity |
@@ -64,31 +63,26 @@ OSeCOOLING is built on the [OSeMOSYS](http://www.osemosys.org/) linear programmi
 | R-1234ze | 7 | Ultra-low GWP; exempt from Kigali cap |
 
 ---
-
 ## Repository Structure
 
-```
-OSeCOOLING/
-├── 0_Ref/                        # Reference data and documentation
-├── 1_Parameters/                 # Input parameter CSV files, organized by scenario
-│   ├── BAU_RAC/                  # S1: Base Case parameters
-│   ├── KIG/                      # S2: Kigali Amendment parameters
-│   ├── ACC/                      # S3: Proactive Policy (accelerated) parameters
-│   └── FOS/                      # S4: Fossil Grid parameters
-├── 2_Model/                      # Model input and output files, organized by scenario
-│   ├── BAU_RAC/                  # S1: Base Case results
-│   ├── KIG/                      # S2: Kigali Amendment results
-│   ├── ACC/                      # S3: Proactive Policy results
-│   └── FOS/                      # S4: Fossil Grid results
-├── 1_csv_generation.py           # Script to generate input CSVs from source data
-├── 2_run_model_mathprog.py       # Script to run OSeMOSYS via GNU MathProg
-├── 3_append.py                   # Script to post-process and append results
-├── Long_Model.txt                # OSeMOSYS model formulation (MathProg)
-└── README.md
-```
+- **`0_Ref/`** — Reference data and documentation
+- **`1_Parameters/`** — Input parameter CSV files, organized by scenario
+  - `BAU_RAC/` — S1: Base Case parameters
+  - `KIG/` — S2: Kigali Amendment parameters
+  - `ACC/` — S3: Proactive Policy (accelerated) parameters
+  - `FOS/` — S4: Fossil Grid parameters
+- **`2_Model/`** — Model input and output files, organized by scenario
+  - `BAU_RAC/` — S1: Base Case results
+  - `KIG/` — S2: Kigali Amendment results
+  - `ACC/` — S3: Proactive Policy results
+  - `FOS/` — S4: Fossil Grid results
+- **`1_csv_generation.py`** — Script to generate input CSVs from source data
+- **`2_run_model_mathprog.py`** — Script to run OSeMOSYS via GNU MathProg
+- **`3_append.py`** — Script to post-process and append results
+- **`Long_Model.txt`** — OSeMOSYS model formulation (MathProg)
+- **`README.md`**
 
 ---
-
 ## Requirements
 
 OSeCOOLING runs on the [OSeMOSYS](http://www.osemosys.org/) framework. You will need:
